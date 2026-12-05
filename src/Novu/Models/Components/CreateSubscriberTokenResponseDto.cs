@@ -16,7 +16,7 @@ namespace Novu.Models.Components
     public class CreateSubscriberTokenResponseDto
     {
         /// <summary>
-        /// Novu-signed login token for the subscriber. Exchange it in the browser for an Inbox session.
+        /// Novu-signed token for the subscriber. Exchange a login token in the browser for an Inbox session; send a topic grant with the subscribe request for its topic.
         /// </summary>
         [JsonProperty("token")]
         public string Token { get; set; } = default!;

@@ -4,7 +4,7 @@
 
 ### Available Operations
 
-* [Create](#create) - Create a subscriber login token
+* [Create](#create) - Create a subscriber token
 
 ## Create
 
@@ -13,6 +13,7 @@ Create a short-lived, Novu-signed login token for the subscriber identified by *
 
     Call it from your backend with your secret key, then pass the token to the browser, which exchanges it for an Inbox session.
     Creating a token does not read or change the subscriber, so the subscriber does not need to exist yet.
+    Set **topic** to create a topic grant instead: a token of at most 60 seconds that lets the subscriber's Inbox session subscribe to that topic.
 
 ### Example Usage
 
@@ -44,6 +45,7 @@ var res = await sdk.Subscribers.Tokens.CreateAsync(
         Scope = new List<SubscriberTokenScopeEnum>() {
             SubscriberTokenScopeEnum.ChannelsShared,
         },
+        Topic = "ticket:12345",
         ExpiresIn = 600,
     }
 );

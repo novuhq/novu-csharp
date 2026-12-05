@@ -59,7 +59,7 @@ namespace Novu.Models.Requests
         public string? SubscriberId { get; set; }
 
         /// <summary>
-        /// Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned connections, `shared` returns only shared (workspace-level) connections. Omit to return both.
+        /// Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level) connections. When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set.
         /// </summary>
         [SpeakeasyMetadata("queryParam:style=form,explode=true,name=connectionMode")]
         public Models.Requests.ConnectionMode? ConnectionMode { get; set; }
