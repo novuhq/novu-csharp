@@ -58,7 +58,7 @@ namespace Novu.Models.Components
         public ProvidersIdEnum? ProviderId { get; set; }
 
         /// <summary>
-        /// Raw data of the execution.
+        /// Raw data of the execution. Left out for API key and OAuth requests, since it can hold provider credentials.
         /// </summary>
         [JsonProperty("raw")]
         public string? Raw { get; set; } = null;

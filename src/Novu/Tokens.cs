@@ -25,14 +25,14 @@ namespace Novu
     public interface ITokens
     {
         /// <summary>
-        /// Create a subscriber login token.
+        /// Create a subscriber token.
         /// </summary>
         /// <remarks>
         /// Create a short-lived, Novu-signed login token for the subscriber identified by **subscriberId**.<br/>
-        /// <br/>
-        /// <br/>
         ///     Call it from your backend with your secret key, then pass the token to the browser, which exchanges it for an Inbox session.<br/>
-        ///     Creating a token does not read or change the subscriber, so the subscriber does not need to exist yet.
+        ///     Creating a token does not read or change the subscriber, so the subscriber does not need to exist yet.<br/>
+        ///     It stores the token's **context** the way a trigger does: a missing context is created, and a context sent with **data** has its data replaced.<br/>
+        ///     Set **topic** to create a topic grant instead: a token of at most 60 seconds that lets the subscriber's Inbox session subscribe to that topic.
         /// </remarks>
         /// <param name="subscriberId">The identifier of the subscriber.</param>
         /// <param name="createSubscriberTokenRequestDto">A <see cref="CreateSubscriberTokenRequestDto"/> parameter.</param>
@@ -67,14 +67,14 @@ namespace Novu
         }
 
         /// <summary>
-        /// Create a subscriber login token.
+        /// Create a subscriber token.
         /// </summary>
         /// <remarks>
         /// Create a short-lived, Novu-signed login token for the subscriber identified by **subscriberId**.<br/>
-        /// <br/>
-        /// <br/>
         ///     Call it from your backend with your secret key, then pass the token to the browser, which exchanges it for an Inbox session.<br/>
-        ///     Creating a token does not read or change the subscriber, so the subscriber does not need to exist yet.
+        ///     Creating a token does not read or change the subscriber, so the subscriber does not need to exist yet.<br/>
+        ///     It stores the token's **context** the way a trigger does: a missing context is created, and a context sent with **data** has its data replaced.<br/>
+        ///     Set **topic** to create a topic grant instead: a token of at most 60 seconds that lets the subscriber's Inbox session subscribe to that topic.
         /// </remarks>
         /// <param name="subscriberId">The identifier of the subscriber.</param>
         /// <param name="createSubscriberTokenRequestDto">A <see cref="CreateSubscriberTokenRequestDto"/> parameter.</param>

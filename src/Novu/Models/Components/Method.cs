@@ -14,16 +14,20 @@ namespace Novu.Models.Components
     using System;
 
     /// <summary>
-    /// Optional HTTP method override for this webhook. Defaults to the integration-level method.
+    /// HTTP method sent to the platform.
     /// </summary>
     public enum Method
     {
+        [JsonProperty("GET")]
+        Get,
         [JsonProperty("POST")]
         Post,
         [JsonProperty("PUT")]
         Put,
         [JsonProperty("PATCH")]
         Patch,
+        [JsonProperty("DELETE")]
+        Delete,
     }
 
     public static class MethodExtension

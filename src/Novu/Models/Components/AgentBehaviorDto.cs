@@ -35,7 +35,7 @@ namespace Novu.Models.Components
         public SubscriberAccess? SubscriberAccess { get; set; }
 
         /// <summary>
-        /// JSON Logic rule evaluated over subscriber.* and context.* when subscriberAccess is "rule". Present only when subscriberAccess is "rule". A missing field evaluates as JSON Logic says, so `null` is less than any positive number. "==" and "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most 32 levels deep.
+        /// JSON Logic rule evaluated over subscriber.*, context.* and channel.platform when subscriberAccess is "rule". channel.platform is the platform the message arrives on: slack, whatsapp, teams, email, telegram, sendblue, photon_imessage, web_chat. Present only when subscriberAccess is "rule". A missing field evaluates as JSON Logic says, so `null` is less than any positive number. "==" and "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most 32 levels deep.
         /// </summary>
         [JsonProperty("accessRule")]
         public Dictionary<string, object>? AccessRule { get; set; }
@@ -45,5 +45,11 @@ namespace Novu.Models.Components
         /// </summary>
         [JsonProperty("replyPolicy")]
         public ReplyPolicy? ReplyPolicy { get; set; } = Novu.Models.Components.ReplyPolicy.AutoReply;
+
+        /// <summary>
+        /// Message sent the first time someone opens the agent on a channel that reports it (today: the Slack Messages tab, which Slack Marketplace review requires to respond). Markdown. Omit to keep the current value. Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to null to turn it off.
+        /// </summary>
+        [JsonProperty("welcomeMessage")]
+        public string? WelcomeMessage { get; set; } = null;
     }
 }

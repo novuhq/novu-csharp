@@ -1,20 +1,22 @@
 # Method
 
-Optional HTTP method override for this webhook. Defaults to the integration-level method.
+HTTP method sent to the platform.
 
 ## Example Usage
 
 ```csharp
 using Novu.Models.Components;
 
-var value = Method.Post;
+var value = Method.Get;
 ```
 
 
 ## Values
 
-| Name    | Value   |
-| ------- | ------- |
-| `Post`  | POST    |
-| `Put`   | PUT     |
-| `Patch` | PATCH   |
+| Name     | Value    |
+| -------- | -------- |
+| `Get`    | GET      |
+| `Post`   | POST     |
+| `Put`    | PUT      |
+| `Patch`  | PATCH    |
+| `Delete` | DELETE   |

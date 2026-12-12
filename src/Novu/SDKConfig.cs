@@ -41,12 +41,16 @@ namespace Novu
         /// <summary>
         /// Initializes a new instance of the SDKConfig struct with default values.
         /// </summary>
-        public SDKConfig(ISpeakeasyHttpClient? client = null)
+        public SDKConfig(ISpeakeasyHttpClient? client = null) : this(client, createDefaultClient: true)
         {
-            Client = client ?? new SpeakeasyHttpClient();
+        }
+
+        internal SDKConfig(ISpeakeasyHttpClient? client, bool createDefaultClient)
+        {
+            Client = client ?? (createDefaultClient ? new SpeakeasyHttpClient() : null!);
             ServerUrl = "";
             ServerIndex = 0;
-            UserAgent = "speakeasy-sdk/csharp 3.21.1 2.968.1 3.20.0 Novu";
+            UserAgent = "speakeasy-sdk/csharp 3.22.0 2.973.1 3.21.0 Novu";
             SecuritySource = null;
             Hooks = new SDKHooks();
             RetryConfig = null;
