@@ -32,6 +32,6 @@ namespace Novu.Models.Components
         /// Optional HTTP method override for this webhook. Defaults to the integration-level method.
         /// </summary>
         [JsonProperty("method")]
-        public Method? Method { get; set; }
+        public ToolWebhookEndpointDtoMethod? Method { get; set; }
     }
 }

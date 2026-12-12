@@ -39,6 +39,12 @@ namespace Novu.Models.Components
         [JsonProperty("connectedAt")]
         public ConnectedAt? ConnectedAt { get; set; } = null;
 
+        /// <summary>
+        /// Platform events forwarded to the agent bridge. Absent when none are configured.
+        /// </summary>
+        [JsonProperty("platformEvents")]
+        public AgentIntegrationResponsePlatformEventsDto? PlatformEvents { get; set; }
+
         [JsonProperty("createdAt")]
         public string CreatedAt { get; set; } = default!;
 

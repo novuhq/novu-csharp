@@ -159,8 +159,6 @@ namespace Novu
         /// </summary>
         /// <remarks>
         /// Trigger a broadcast event to all existing subscribers, could be used to send announcements, etc.<br/>
-        /// <br/>
-        /// <br/>
         ///       In the future could be used to trigger events to a subset of subscribers based on defined filters.
         /// </remarks>
         /// <param name="triggerEventToAllRequestDto">A <see cref="TriggerEventToAllRequestDto"/> parameter.</param>
@@ -996,8 +994,6 @@ namespace Novu
         /// </summary>
         /// <remarks>
         /// Trigger a broadcast event to all existing subscribers, could be used to send announcements, etc.<br/>
-        /// <br/>
-        /// <br/>
         ///       In the future could be used to trigger events to a subset of subscribers based on defined filters.
         /// </remarks>
         /// <param name="triggerEventToAllRequestDto">A <see cref="TriggerEventToAllRequestDto"/> parameter.</param>
@@ -1554,7 +1550,7 @@ namespace Novu
         /// </summary>
         public class SDKBuilder
         {
-            private SDKConfig _sdkConfig = new SDKConfig(client: new SpeakeasyHttpClient());
+            private SDKConfig _sdkConfig = new SDKConfig(client: null, createDefaultClient: false);
 
             public SDKBuilder() { }
 
@@ -1628,6 +1624,7 @@ namespace Novu
               if (_sdkConfig.SecuritySource == null) {
                   throw new ArgumentException("securitySource cannot be null. One of `SecretKey` or `secretKeySource` needs to be defined.");
               }
+              _sdkConfig.Client ??= new SpeakeasyHttpClient();
               return new NovuSDK(_sdkConfig);
             }
 
