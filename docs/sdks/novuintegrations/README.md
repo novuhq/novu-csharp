@@ -8,6 +8,7 @@
 * [List](#list) - List agent integrations
 * [Update](#update) - Update an agent integration
 * [Delete](#delete) - Delete an agent integration
+* [CallPlatformApi](#callplatformapi) - Call the platform's API through an agent integration
 
 ## Create
 
@@ -100,7 +101,7 @@ var res = await sdk.Agents.Integrations.ListAsync(req);
 
 ## Update
 
-Update which integration a link points to (by integration **identifier**, not the internal _id).
+Update which integration a link points to (by integration **identifier**, not the internal _id), and which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
 
 ### Example Usage
 
@@ -108,6 +109,7 @@ Update which integration a link points to (by integration **identifier**, not th
 ```csharp
 using Novu;
 using Novu.Models.Components;
+using System.Collections.Generic;
 
 var sdk = new NovuSDK(secretKey: "YOUR_SECRET_KEY_HERE");
 
@@ -115,7 +117,11 @@ var res = await sdk.Agents.Integrations.UpdateAsync(
     identifier: "<value>",
     agentIntegrationId: "<id>",
     updateAgentIntegrationRequestDto: new UpdateAgentIntegrationRequestDto() {
-        IntegrationIdentifier = "<value>",
+        PlatformEvents = new AgentIntegrationPlatformEventsDto() {
+            Forward = new List<string>() {
+                "link_shared",
+            },
+        },
     }
 );
 
@@ -187,3 +193,51 @@ var res = await sdk.Agents.Integrations.DeleteAsync(
 | Novu.Models.Errors.ValidationErrorDto | 422                                   | application/json                      |
 | Novu.Models.Errors.ErrorDto           | 500                                   | application/json                      |
 | Novu.Models.Errors.APIException       | 4XX, 5XX                              | \*/\*                                 |
+
+## CallPlatformApi
+
+Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the integration. The platform's status and body come back unchanged. Available for agents connected through your own app, behind platform events.
+
+### Example Usage
+
+<!-- UsageSnippet language="csharp" operationID="PlatformApiController_callPlatformApi" method="post" path="/v1/agents/{identifier}/integrations/{integrationIdentifier}/platform-api" -->
+```csharp
+using Novu;
+using Novu.Models.Components;
+
+var sdk = new NovuSDK(secretKey: "YOUR_SECRET_KEY_HERE");
+
+var res = await sdk.Agents.Integrations.CallPlatformApiAsync(
+    identifier: "<value>",
+    integrationIdentifier: "<value>",
+    platformApiProxyRequestDto: new PlatformApiProxyRequestDto() {
+        Method = Novu.Models.Components.Method.Post,
+        Path = "/chat.unfurl",
+    }
+);
+
+// handle response
+```
+
+### Parameters
+
+| Parameter                                                                           | Type                                                                                | Required                                                                            | Description                                                                         |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `Identifier`                                                                        | *string*                                                                            | :heavy_check_mark:                                                                  | Agent identifier.                                                                   |
+| `IntegrationIdentifier`                                                             | *string*                                                                            | :heavy_check_mark:                                                                  | Integration identifier.                                                             |
+| `PlatformApiProxyRequestDto`                                                        | [PlatformApiProxyRequestDto](../../Models/Components/PlatformApiProxyRequestDto.md) | :heavy_check_mark:                                                                  | N/A                                                                                 |
+| `IdempotencyKey`                                                                    | *string*                                                                            | :heavy_minus_sign:                                                                  | A header for idempotency purposes                                                   |
+
+### Response
+
+**[PlatformApiControllerCallPlatformApiResponse](../../Models/Requests/PlatformApiControllerCallPlatformApiResponse.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Novu.Models.Errors.ErrorDto            | 414                                    | application/json                       |
+| Novu.Models.Errors.ErrorDto            | 400, 401, 403, 404, 405, 409, 413, 415 | application/json                       |
+| Novu.Models.Errors.ValidationErrorDto  | 422                                    | application/json                       |
+| Novu.Models.Errors.ErrorDto            | 500                                    | application/json                       |
+| Novu.Models.Errors.APIException        | 4XX, 5XX                               | \*/\*                                  |

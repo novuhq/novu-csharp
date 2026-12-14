@@ -16,6 +16,7 @@ Novu Documentation
 
 ## Trigger
 
+
     Trigger event is the main (and only) way to send notifications to subscribers. The trigger identifier is used to match the particular workflow associated with it. Maximum number of recipients can be 100. Additional information can be passed according the body interface below.
     To prevent duplicate triggers, you can optionally pass a **transactionId** in the request body. If the same **transactionId** is used again, the trigger will be ignored. The retention period depends on your billing tier.
 
@@ -123,8 +124,6 @@ var res = await sdk.CancelAsync(transactionId: "<id>");
 ## Broadcast
 
 Trigger a broadcast event to all existing subscribers, could be used to send announcements, etc.
-
-
       In the future could be used to trigger events to a subset of subscribers based on defined filters.
 
 ### Example Usage

@@ -29,8 +29,6 @@ namespace Novu
         /// </summary>
         /// <remarks>
         /// Create a new context with the specified type, id, and data. Returns 409 if context already exists.<br/>
-        /// <br/>
-        /// <br/>
         ///       **type** and **id** are required fields, **data** is optional, if the context already exists, it returns the 409 response.
         /// </remarks>
         /// <param name="createContextRequestDto">A <see cref="CreateContextRequestDto"/> parameter.</param>
@@ -54,8 +52,6 @@ namespace Novu
         /// </summary>
         /// <remarks>
         /// Retrieve a paginated list of all contexts, optionally filtered by type and key pattern.<br/>
-        /// <br/>
-        /// <br/>
         ///       **type** and **id** are optional fields, if provided, only contexts with the matching type and id will be returned.<br/>
         ///       **search** is an optional field, if provided, only contexts with the matching key pattern will be returned.<br/>
         ///       Checkout all possible parameters in the query section below for more details.
@@ -170,8 +166,6 @@ namespace Novu
         /// </summary>
         /// <remarks>
         /// Create a new context with the specified type, id, and data. Returns 409 if context already exists.<br/>
-        /// <br/>
-        /// <br/>
         ///       **type** and **id** are required fields, **data** is optional, if the context already exists, it returns the 409 response.
         /// </remarks>
         /// <param name="createContextRequestDto">A <see cref="CreateContextRequestDto"/> parameter.</param>
@@ -429,8 +423,6 @@ namespace Novu
         /// </summary>
         /// <remarks>
         /// Retrieve a paginated list of all contexts, optionally filtered by type and key pattern.<br/>
-        /// <br/>
-        /// <br/>
         ///       **type** and **id** are optional fields, if provided, only contexts with the matching type and id will be returned.<br/>
         ///       **search** is an optional field, if provided, only contexts with the matching key pattern will be returned.<br/>
         ///       Checkout all possible parameters in the query section below for more details.
