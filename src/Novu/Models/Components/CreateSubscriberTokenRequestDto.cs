@@ -32,9 +32,15 @@ namespace Novu.Models.Components
         public List<SubscriberTokenScopeEnum>? Scope { get; set; }
 
         /// <summary>
-        /// Token lifetime in seconds, from 1 to 3600.
+        /// Topic key the subscriber may subscribe to. When set, the token is a topic grant instead of a login token: the browser sends it with its subscribe request for this topic, and it lasts at most 60 seconds. Cannot be combined with scope, subscriber, context.
+        /// </summary>
+        [JsonProperty("topic")]
+        public string? Topic { get; set; }
+
+        /// <summary>
+        /// Token lifetime in seconds, from 1 to 3600 for a login token (default 3600), or from 1 to 60 for a topic grant (default 60).
         /// </summary>
         [JsonProperty("expiresIn")]
-        public long? ExpiresIn { get; set; } = 3600;
+        public long? ExpiresIn { get; set; }
     }
 }

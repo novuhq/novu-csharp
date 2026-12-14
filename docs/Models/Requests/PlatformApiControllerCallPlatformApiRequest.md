@@ -1,0 +1,11 @@
+# PlatformApiControllerCallPlatformApiRequest
+
+
+## Fields
+
+| Field                                                                               | Type                                                                                | Required                                                                            | Description                                                                         |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `Identifier`                                                                        | *string*                                                                            | :heavy_check_mark:                                                                  | Agent identifier.                                                                   |
+| `IntegrationIdentifier`                                                             | *string*                                                                            | :heavy_check_mark:                                                                  | Integration identifier.                                                             |
+| `IdempotencyKey`                                                                    | *string*                                                                            | :heavy_minus_sign:                                                                  | A header for idempotency purposes                                                   |
+| `PlatformApiProxyRequestDto`                                                        | [PlatformApiProxyRequestDto](../../Models/Components/PlatformApiProxyRequestDto.md) | :heavy_check_mark:                                                                  | N/A                                                                                 |

@@ -10,6 +10,7 @@
 namespace Novu.Models.Components
 {
     using Newtonsoft.Json;
+    using Novu.Models.Components;
     using Novu.Utils;
 
     public class UpdateAgentIntegrationRequestDto
@@ -18,6 +19,12 @@ namespace Novu.Models.Components
         /// The integration identifier this link should point to (not the internal document _id).
         /// </summary>
         [JsonProperty("integrationIdentifier")]
-        public string IntegrationIdentifier { get; set; } = default!;
+        public string? IntegrationIdentifier { get; set; }
+
+        /// <summary>
+        /// Platform events Novu does not handle that are forwarded to the agent bridge. Available for agents connected through your own app.
+        /// </summary>
+        [JsonProperty("platformEvents")]
+        public AgentIntegrationPlatformEventsDto? PlatformEvents { get; set; }
     }
 }

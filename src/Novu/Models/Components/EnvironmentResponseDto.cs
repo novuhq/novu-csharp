@@ -63,5 +63,11 @@ namespace Novu.Models.Components
         /// </summary>
         [JsonProperty("slug")]
         public string? Slug { get; set; }
+
+        /// <summary>
+        /// Present while the environment requires signed subscriber tokens.
+        /// </summary>
+        [JsonProperty("subscriberTokens")]
+        public SubscriberTokensSettingsDto? SubscriberTokens { get; set; }
     }
 }
