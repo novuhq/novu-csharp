@@ -50,7 +50,7 @@ namespace Novu
             Client = client ?? (createDefaultClient ? new SpeakeasyHttpClient() : null!);
             ServerUrl = "";
             ServerIndex = 0;
-            UserAgent = "speakeasy-sdk/csharp 3.22.0 2.973.1 3.21.0 Novu";
+            UserAgent = "speakeasy-sdk/csharp 3.22.1 2.973.8 3.21.0 Novu";
             SecuritySource = null;
             Hooks = new SDKHooks();
             RetryConfig = null;

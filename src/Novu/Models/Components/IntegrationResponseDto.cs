@@ -119,5 +119,11 @@ namespace Novu.Models.Components
         /// </summary>
         [JsonProperty("rules")]
         public Dictionary<string, object>? Rules { get; set; } = null;
+
+        /// <summary>
+        /// Set when the last connection test of the saved credentials was rejected by the provider. Removed once a later test passes or the credentials change.
+        /// </summary>
+        [JsonProperty("verificationError")]
+        public IntegrationVerificationErrorDto? VerificationError { get; set; }
     }
 }

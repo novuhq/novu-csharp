@@ -209,3 +209,13 @@ Based on:
 - [csharp v3.22.0] .
 ### Releases
 - [NuGet v3.22.0] https://www.nuget.org/packages/Novu/3.22.0 - .
+
+## 2026-12-19 00:09:15
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.7 (2.973.8) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [csharp v3.22.1] .
+### Releases
+- [NuGet v3.22.1] https://www.nuget.org/packages/Novu/3.22.1 - .
