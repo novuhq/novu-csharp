@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 61e876ba-f1ab-4e7f-bfcc-4f8231d25d15
 management:
-  docChecksum: ef404137a3eaf55d9607c3082ab10df5
+  docChecksum: b379c61e0445ef76ffd56a3cc86798f1
   docVersion: 3.21.0
-  speakeasyVersion: 1.814.3
-  generationVersion: 2.973.1
-  releaseVersion: 3.22.0
-  configChecksum: 12d1e17eb22230574d7ce70b318c2489
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 3.22.1
+  configChecksum: d6de087b72c2ac9cc532b59cccf6e79a
   repoURL: https://github.com/novuhq/novu-csharp.git
   installationURL: https://github.com/novuhq/novu-csharp
   published: true
 persistentEdits:
-  generation_id: 88fcc325-037a-4b31-95ab-4521b76ca46a
-  pristine_commit_hash: f2dea904649faf0287b4619beeecd7f4188011f3
-  pristine_tree_hash: 9ce822fd8aa58bea8ed642865c1ec93af64a27d5
+  generation_id: ec30a7ff-e019-4cd0-a784-a0b6391d4fec
+  pristine_commit_hash: f96513c2887a115ceafb8b45500c5c4e5bf3849a
+  pristine_tree_hash: 8f96d4d8dc5458d99c8190404e423aeff1a118b0
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -208,8 +208,8 @@ trackedFiles:
     pristine_git_object: ff2726bde3490b7006e03d370c7c660a8ff99b98
   docs/Models/Components/AuthMethod.md:
     id: 1b7d493d496e
-    last_write_checksum: sha1:15a358dc2ffc08161ad4e755626baac36ce9e7c5
-    pristine_git_object: b190deb9a5edc89ca515fd30ed67ef9708933fc5
+    last_write_checksum: sha1:99968f85ebd36e6c2cee4ec8bdf20b26604cc841
+    pristine_git_object: 8d23e4a1d669cff536e74e6b65f8b49929a1ca6a
   docs/Models/Components/AutoConfigureIntegrationResponseDto.md:
     id: 9870b3936edb
     last_write_checksum: sha1:36574fefe44644ea388d7983f8b5e86dc2420971
@@ -732,8 +732,8 @@ trackedFiles:
     pristine_git_object: 58376e70716e6473d7f3fefe295934ecd23fb832
   docs/Models/Components/CredentialsDto.md:
     id: acd8ee29ffdc
-    last_write_checksum: sha1:b8d66ba2654208013ee0ff9eb686b89de1db7c46
-    pristine_git_object: 0b995a3e482ea14e3275922ba848914b058733dc
+    last_write_checksum: sha1:5158d74a034da69478ad3fd157493261cb12e01c
+    pristine_git_object: 7ace1fc6625a86676248ccda1048625f7db92c63
   docs/Models/Components/CustomControlDto.md:
     id: 1e26c2452a1c
     last_write_checksum: sha1:c1484c9a1602697d0a1f814eac8b62a336d9d274
@@ -1576,8 +1576,8 @@ trackedFiles:
     pristine_git_object: 0be83857b760651473e923d7bff3bf995490c624
   docs/Models/Components/IntegrationResponseDto.md:
     id: bfa704ecb23a
-    last_write_checksum: sha1:2a897f19356a2e0acdae3aab37d98e3c0250ed83
-    pristine_git_object: 9a4ea2a498bc9e4c5783b4666da1c4d7fca4f1ba
+    last_write_checksum: sha1:ee62a870dfd0a2c78e463e079fb3db61c915a326
+    pristine_git_object: 5ec2e5c63f2e6f287b3e18b57266d40454c8f7fb
   docs/Models/Components/IntegrationResponseDtoChannel.md:
     id: 8d2a42b0cd14
     last_write_checksum: sha1:1ef188a09e252ae2d2f8d3405273d4c58f2d607f
@@ -1586,6 +1586,10 @@ trackedFiles:
     id: 7c18f74bdab0
     last_write_checksum: sha1:357b7ceec45bd2cb917b102e2aec5e45b95ba222
     pristine_git_object: a362bbb60174a4fa11b675a53bd51eaded6161c1
+  docs/Models/Components/IntegrationVerificationErrorDto.md:
+    id: a20b9daeafcb
+    last_write_checksum: sha1:5dc3e85b947b0b8206fdd5d40d9d1b80823f0128
+    pristine_git_object: f432818630b5e657eed6406bbe99f2c96fbaada1
   docs/Models/Components/IssueIntegrationMobileLinkRequestDto.md:
     id: 89f9f0b81617
     last_write_checksum: sha1:b51d0d75bb36aeef40c67c9f013ff865b756aa7e
@@ -3990,10 +3994,14 @@ trackedFiles:
     id: 806d5f0f88e7
     last_write_checksum: sha1:e6286c181452b7eaf7f2c85ec40626c2eb856703
     pristine_git_object: a63ec898a64b7d44f9eafbaa4691f217fef09658
+  docs/Models/Requests/NotificationsControllerListNotificationsQueryParamSeverity.md:
+    id: bce48a092e3d
+    last_write_checksum: sha1:0b3827c5d6bbe3c7b94bd99d13c8c98fe8a63dab
+    pristine_git_object: ccc8efba344bb68d19c804d999e7c48a14b00407
   docs/Models/Requests/NotificationsControllerListNotificationsRequest.md:
     id: "00e410483069"
-    last_write_checksum: sha1:d74268e99ced21d78d2115a3074589e391d9f2c4
-    pristine_git_object: 6c0d5e51cd546b8d948329cb0267978ce87896cd
+    last_write_checksum: sha1:8116449a5003c50c41852b4d090956ecc12e7017
+    pristine_git_object: 0cce69df20410f12a55ae0e9e6fe95a60f36266c
   docs/Models/Requests/NotificationsControllerListNotificationsResponse.md:
     id: 80a64cc42615
     last_write_checksum: sha1:a16ca1f5612a205a4fe95c7f5268218c71032053
@@ -4960,8 +4968,8 @@ trackedFiles:
     pristine_git_object: f13796e008bed5fddac26ac3cf3d508b13d0f94b
   src/Novu/Models/Components/AuthMethod.cs:
     id: cec62856663a
-    last_write_checksum: sha1:9dcfd9aa3c37af44fbefecd6f52f2189e947ada3
-    pristine_git_object: 1e872e0500a9ab289c88769e8184fab71770f658
+    last_write_checksum: sha1:17ee6aa470a12a8242a04d8bcd497bb9a3c1f70b
+    pristine_git_object: ed2bf213ca2b3f82319da95d5fb4c90e8f924918
   src/Novu/Models/Components/AutoConfigureIntegrationResponseDto.cs:
     id: 9ce9fca8e548
     last_write_checksum: sha1:e405b85f9ca884f0ce6b8e63497de39a9aa0e9c9
@@ -5484,8 +5492,8 @@ trackedFiles:
     pristine_git_object: 9e968382c937c05e458fbb0580513daff172184d
   src/Novu/Models/Components/CredentialsDto.cs:
     id: 3e8fc9dc2b8b
-    last_write_checksum: sha1:8a004131c06cc1c912d36973b18a1ee980146fa3
-    pristine_git_object: bf342d8860287cce21a7fc290daf79d119a4a68a
+    last_write_checksum: sha1:c7747b0abd128051cefc255ff7b7ade62f8e429f
+    pristine_git_object: 8a40577806556e137dce3e7d06e5dc122c37eeec
   src/Novu/Models/Components/CustomControlDto.cs:
     id: 3962b314f33b
     last_write_checksum: sha1:64847117474546bc0b82c8d0228570739ca3ade4
@@ -6328,8 +6336,8 @@ trackedFiles:
     pristine_git_object: 1d42afc7fd38cfe06480e8659813b4368023d364
   src/Novu/Models/Components/IntegrationResponseDto.cs:
     id: aeee8fe38e23
-    last_write_checksum: sha1:c017eff602dbdcdd67d3dba6479485f7ae716fd9
-    pristine_git_object: d114cb0a407ec2676ef1c1f320f66ddb878fc7f0
+    last_write_checksum: sha1:cc6f09cad5c210c7c1860edaf0626547eedb55f4
+    pristine_git_object: d76860c17d0e4936ceb7e67ada302b62a9ea74f4
   src/Novu/Models/Components/IntegrationResponseDtoChannel.cs:
     id: f7f060e4932e
     last_write_checksum: sha1:e820f51915018176698b96d0670b289e7ade723e
@@ -6338,6 +6346,10 @@ trackedFiles:
     id: ad0322be97b0
     last_write_checksum: sha1:b95bc5e1625dcc5a6e41045d0f42f3471a8b5514
     pristine_git_object: 033e69d7cc3738b54e0cdd74ab4393966dc07c75
+  src/Novu/Models/Components/IntegrationVerificationErrorDto.cs:
+    id: 0b9eb648e8c5
+    last_write_checksum: sha1:74a0661bb914f5333a029f82fdacb549910a4fa8
+    pristine_git_object: 108c74756220281070281167918e97936ec98a8a
   src/Novu/Models/Components/IssueIntegrationMobileLinkRequestDto.cs:
     id: 981f4840d960
     last_write_checksum: sha1:d4428402b707d65ce9b87bacc9ff07d2af3dded4
@@ -8754,10 +8766,14 @@ trackedFiles:
     id: e6781eb31095
     last_write_checksum: sha1:3935afcbcefacec1fa7d4f00c11f47817b281564
     pristine_git_object: 63f182303319b7bef178cc8883cfe04fa6c32d50
+  src/Novu/Models/Requests/NotificationsControllerListNotificationsQueryParamSeverity.cs:
+    id: e0af99dcfea1
+    last_write_checksum: sha1:73c475f652413e9e8982e22582fa41bab81b67f9
+    pristine_git_object: 6dc682b522c12ab15d42ffcfee749b21aa73d0cd
   src/Novu/Models/Requests/NotificationsControllerListNotificationsRequest.cs:
     id: 33f0d504c542
-    last_write_checksum: sha1:47a8445c135602a372bca648357771fb0bb72d52
-    pristine_git_object: fa3277180777edbfe9093f126d6c811b44be146b
+    last_write_checksum: sha1:2939fc37dc4a15412fe6a86360a8f27baf8ea6b2
+    pristine_git_object: 91e9eb12c8ee0ec67b01c28030bcb74f68d5be4a
   src/Novu/Models/Requests/NotificationsControllerListNotificationsResponse.cs:
     id: 7852da8a6d8f
     last_write_checksum: sha1:90ddcf2cedf4d2f820399c813caf9b9f5867c47d
@@ -9372,8 +9388,8 @@ trackedFiles:
     pristine_git_object: 1dc893afdc347828f792d4e1c8430a94eb8f7fb0
   src/Novu/Novu.csproj:
     id: d1fe7f089c20
-    last_write_checksum: sha1:31895e2647a4c3b704d220b10ed90e6c87f6c738
-    pristine_git_object: ecf63a7338bf66b70e0b6f80e6e7e34fbc029d95
+    last_write_checksum: sha1:a5481f7224aafc930fe4472c2b12e31ef871fdca
+    pristine_git_object: d8cf4f1158da6703be18204e844ba63ecc57bd2d
   src/Novu/NovuIntegrations.cs:
     id: 998cbe569494
     last_write_checksum: sha1:de898641511d73e9ef5a732890ede733a31e79a3
@@ -9404,8 +9420,8 @@ trackedFiles:
     pristine_git_object: 235f93173aeff21698497791dbd0c7f70b1646fb
   src/Novu/SDKConfig.cs:
     id: 228eb68fa757
-    last_write_checksum: sha1:06b2d203abf879733001c21bda144b0011bda36c
-    pristine_git_object: e4b8e77716479c628e32189b14761b31203bc2b1
+    last_write_checksum: sha1:fc75ab3a950234a458c2255938365aac7d8ecb6a
+    pristine_git_object: 87907c0a1b5a6edcdd6fe2094ea06936e96e3f99
   src/Novu/Steps.cs:
     id: 5b24d842ca7a
     last_write_checksum: sha1:4cc3d5ccfd5186be128973d04e6517b19ca21153
@@ -9456,8 +9472,8 @@ trackedFiles:
     pristine_git_object: 9c9aae9055f608027cf99f2fded32e149f0b6f36
   src/Novu/Utils/Constants.cs:
     id: 47b034209815
-    last_write_checksum: sha1:32000f927527ea28edc2c7e5cef0b14fd90d4c80
-    pristine_git_object: 06ec305c70d50f8e8df44cdd5e859185e335754d
+    last_write_checksum: sha1:1e4121e93717006b99c17f687c5d88af5680c4ca
+    pristine_git_object: 4438f56f4956fd88b00f2d3110820c3c2422d31e
   src/Novu/Utils/DecimalStrConverter.cs:
     id: c5c1dbe2ffcb
     last_write_checksum: sha1:e9b291cdfe54d763cfec70c8b9b83e59e0de7a5b
@@ -12369,7 +12385,7 @@ examples:
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Csharp SDK Changes:\n* `Novu.Activity.Requests.List()`: **Added**\n* `Novu.Activity.Requests.Retrieve()`: **Added**\n* `Novu.Activity.WorkflowRuns.List()`: **Added**\n* `Novu.Activity.WorkflowRuns.Retrieve()`: **Added**\n* `Novu.Agents.Integrations.CallPlatformApi()`: **Added**\n* `Novu.Environments.Create()`:  `response.subscriberTokens` **Added**\n* `Novu.Environments.List()`:  `response.[].SubscriberTokens` **Added**\n* `Novu.Environments.Update()`:  `response.subscriberTokens` **Added**\n* `Novu.Subscribers.Tokens.Create()`:  `request.createSubscriberTokenRequestDto` **Changed**\n* `Novu.Agents.Create()`:  `response.behavior.WelcomeMessage` **Added**\n* `Novu.Agents.List()`:  `response.data[].Behavior.WelcomeMessage` **Added**\n* `Novu.Agents.Retrieve()`:  `response.behavior.WelcomeMessage` **Added**\n* `Novu.Agents.Update()`: \n  *  `request.updateAgentRequestDto.Behavior.WelcomeMessage` **Added**\n  *  `response.behavior.WelcomeMessage` **Added**\n* `Novu.Agents.UpdateBridge()`:  `response.behavior.WelcomeMessage` **Added**\n* `Novu.Agents.Integrations.Create()`:  `response.platformEvents` **Added**\n* `Novu.Agents.Integrations.List()`:  `response.data[].PlatformEvents` **Added**\n* `Novu.Agents.Integrations.Update()`: \n  *  `request.updateAgentIntegrationRequestDto` **Changed**\n  *  `response.platformEvents` **Added**\n* `Novu.Integrations.IntegrationsControllerAutoConfigureIntegration()`:  `response.webhookUrl` **Added**\n"
+releaseNotes: "## Csharp SDK Changes:\n* `Novu.Integrations.GetAll()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `Novu.Integrations.Create()`: \n  *  `request.createIntegrationRequestDto.Credentials.AuthMethod.Enum(smtp)` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n* `Novu.Integrations.Update()`: \n  *  `request.updateIntegrationRequestDto.Credentials.AuthMethod.Enum(smtp)` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n* `Novu.Integrations.Delete()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `Novu.Integrations.SetPrimary()`:  `response` **Changed** (Breaking ⚠️)\n* `Novu.Integrations.ListActive()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `Novu.Notifications.Get()`: \n  *  `request.Severity` **Changed** (Breaking ⚠️)\n"
 generatedFiles:
   - .gitattributes
   - NUGET.md
