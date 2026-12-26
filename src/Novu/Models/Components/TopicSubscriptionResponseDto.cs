@@ -57,5 +57,11 @@ namespace Novu.Models.Components
         /// </summary>
         [JsonProperty("preferences")]
         public List<SubscriptionPreferenceDto>? Preferences { get; set; }
+
+        /// <summary>
+        /// Present when values were hidden or filtered.
+        /// </summary>
+        [JsonProperty("redaction")]
+        public RedactionNoteDto? Redaction { get; set; }
     }
 }

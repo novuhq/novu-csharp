@@ -27,5 +27,11 @@ namespace Novu.Models.Components
         /// </summary>
         [JsonProperty("traces")]
         public List<TraceResponseDto> Traces { get; set; } = default!;
+
+        /// <summary>
+        /// Present when values were hidden or filtered.
+        /// </summary>
+        [JsonProperty("redaction")]
+        public RedactionNoteDto? Redaction { get; set; }
     }
 }
