@@ -10,6 +10,7 @@
 namespace Novu.Models.Requests
 {
     using Novu.Models.Components;
+    using Novu.Models.Requests;
     using Novu.Utils;
     using System;
     using System.Collections.Generic;
@@ -51,7 +52,7 @@ namespace Novu.Models.Requests
         /// Array of severity levels or a single severity level.
         /// </summary>
         [SpeakeasyMetadata("queryParam:style=form,explode=true,name=severity")]
-        public List<string>? Severity { get; set; }
+        public List<QueryParamSeverity>? Severity { get; set; }
 
         /// <summary>
         /// Page number for pagination.

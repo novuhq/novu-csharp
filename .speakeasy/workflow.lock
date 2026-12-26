@@ -1,20 +1,20 @@
-speakeasyVersion: 1.814.3
+speakeasyVersion: 1.814.8
 sources:
     Novu API:
         sourceNamespace: novu-api-csharp
-        sourceRevisionDigest: sha256:4dd7beb6ae1fb1db4507d817e56ad72fe433a3cfb19896c9d59a88b35c06ac4f
-        sourceBlobDigest: sha256:e62262271a3275b3cd992c471ac33a87a0b13021bb1008edb2477ed4c9d0ae36
+        sourceRevisionDigest: sha256:a86a33ff0f29e85c039a92d65def559acd0e9f866b038a6ee6ccbac58c1b6224
+        sourceBlobDigest: sha256:2acb90d78bf2ddb367568327fe251895b28ee972d15407fc4761878be7efe3f6
         tags:
             - latest
-            - 3.21.0
+            - 3.22.0
 targets:
     novu:
         source: Novu API
         sourceNamespace: novu-api-csharp
-        sourceRevisionDigest: sha256:4dd7beb6ae1fb1db4507d817e56ad72fe433a3cfb19896c9d59a88b35c06ac4f
-        sourceBlobDigest: sha256:e62262271a3275b3cd992c471ac33a87a0b13021bb1008edb2477ed4c9d0ae36
+        sourceRevisionDigest: sha256:a86a33ff0f29e85c039a92d65def559acd0e9f866b038a6ee6ccbac58c1b6224
+        sourceBlobDigest: sha256:2acb90d78bf2ddb367568327fe251895b28ee972d15407fc4761878be7efe3f6
         codeSamplesNamespace: novu-api-csharp-code-samples
-        codeSamplesRevisionDigest: sha256:10b464ed244425759ed1d2e1adf178131b27a29d21b3a1ccfd4e4fc924483431
+        codeSamplesRevisionDigest: sha256:a2e099140b120ff2560b106f4fd43ba0d504e4f264bf5aba02e6b3cad0a938e4
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

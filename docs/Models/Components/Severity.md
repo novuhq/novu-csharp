@@ -1,21 +1,17 @@
 # Severity
 
-Severity
-
 ## Example Usage
 
 ```csharp
 using Novu.Models.Components;
 
-var value = Severity.High;
+var value = Severity.Warn;
 ```
 
 
 ## Values
 
-| Name     | Value    |
-| -------- | -------- |
-| `High`   | high     |
-| `Medium` | medium   |
-| `Low`    | low      |
-| `None`   | none     |
+| Name    | Value   |
+| ------- | ------- |
+| `Warn`  | warn    |
+| `Error` | error   |

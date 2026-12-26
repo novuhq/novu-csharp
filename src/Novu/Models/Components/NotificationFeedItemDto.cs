@@ -187,5 +187,11 @@ namespace Novu.Models.Components
         /// </summary>
         [JsonProperty("tags")]
         public List<string>? Tags { get; set; } = null;
+
+        /// <summary>
+        /// Present when values were hidden or filtered.
+        /// </summary>
+        [JsonProperty("redaction")]
+        public RedactionNoteDto? Redaction { get; set; }
     }
 }
