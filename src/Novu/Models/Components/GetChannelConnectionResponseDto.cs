@@ -55,6 +55,9 @@ namespace Novu.Models.Components
         [JsonProperty("workspace")]
         public WorkspaceDto Workspace { get; set; } = default!;
 
+        /// <summary>
+        /// The connection auth. `accessToken` is returned in full to a secret key. Dashboard members who can manage integrations get it masked to its first and last characters; other members, OAuth apps and keyless environments get a run of "•" alone, and so does every caller for a connection to Novu’s demo Slack app. Send a masked value back on update to keep the stored auth.
+        /// </summary>
         [JsonProperty("auth")]
         public AuthDto Auth { get; set; } = default!;
 
@@ -69,5 +72,11 @@ namespace Novu.Models.Components
         /// </summary>
         [JsonProperty("updatedAt")]
         public string UpdatedAt { get; set; } = default!;
+
+        /// <summary>
+        /// Present when values were hidden or filtered.
+        /// </summary>
+        [JsonProperty("redaction")]
+        public RedactionNoteDto? Redaction { get; set; }
     }
 }

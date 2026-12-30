@@ -10,28 +10,20 @@
 namespace Novu.Models.Components
 {
     using Newtonsoft.Json;
-    using Novu.Models.Components;
     using Novu.Utils;
-    using System.Collections.Generic;
 
-    public class GetWorkflowRunsResponseDto
+    public class IntegrationVerificationErrorDto
     {
         /// <summary>
-        /// Workflow runs data.
+        /// What the provider said when it rejected the saved credentials.
         /// </summary>
-        [JsonProperty("data")]
-        public List<GetWorkflowRunsDto> Data { get; set; } = default!;
+        [JsonProperty("message")]
+        public string Message { get; set; } = default!;
 
         /// <summary>
-        /// Next cursor for pagination.
+        /// When the check ran, as an ISO 8601 date.
         /// </summary>
-        [JsonProperty("next")]
-        public Next? Next { get; set; } = null;
-
-        /// <summary>
-        /// Previous cursor for pagination.
-        /// </summary>
-        [JsonProperty("previous")]
-        public Previous? Previous { get; set; } = null;
+        [JsonProperty("checkedAt")]
+        public string CheckedAt { get; set; } = default!;
     }
 }
