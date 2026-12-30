@@ -13,39 +13,34 @@ namespace Novu.Models.Components
     using Novu.Utils;
     using System;
 
-    /// <summary>
-    /// Workflow run delivery lifecycle status.
-    /// </summary>
-    public enum DeliveryLifecycleStatus
+    public enum DigestTimedConfigDtoWeekDays
     {
-        [JsonProperty("pending")]
-        Pending,
-        [JsonProperty("sent")]
-        Sent,
-        [JsonProperty("errored")]
-        Errored,
-        [JsonProperty("skipped")]
-        Skipped,
-        [JsonProperty("canceled")]
-        Canceled,
-        [JsonProperty("merged")]
-        Merged,
-        [JsonProperty("delivered")]
-        Delivered,
-        [JsonProperty("interacted")]
-        Interacted,
+        [JsonProperty("monday")]
+        Monday,
+        [JsonProperty("tuesday")]
+        Tuesday,
+        [JsonProperty("wednesday")]
+        Wednesday,
+        [JsonProperty("thursday")]
+        Thursday,
+        [JsonProperty("friday")]
+        Friday,
+        [JsonProperty("saturday")]
+        Saturday,
+        [JsonProperty("sunday")]
+        Sunday,
     }
 
-    public static class DeliveryLifecycleStatusExtension
+    public static class DigestTimedConfigDtoWeekDaysExtension
     {
-        public static string Value(this DeliveryLifecycleStatus value)
+        public static string Value(this DigestTimedConfigDtoWeekDays value)
         {
             return ((JsonPropertyAttribute)value.GetType().GetMember(value.ToString())[0].GetCustomAttributes(typeof(JsonPropertyAttribute), false)[0]).PropertyName ?? value.ToString();
         }
 
-        public static DeliveryLifecycleStatus ToEnum(this string value)
+        public static DigestTimedConfigDtoWeekDays ToEnum(this string value)
         {
-            foreach(var field in typeof(DeliveryLifecycleStatus).GetFields())
+            foreach(var field in typeof(DigestTimedConfigDtoWeekDays).GetFields())
             {
                 var attributes = field.GetCustomAttributes(typeof(JsonPropertyAttribute), false);
                 if (attributes.Length == 0)
@@ -58,14 +53,14 @@ namespace Novu.Models.Components
                 {
                     var enumVal = field.GetValue(null);
 
-                    if (enumVal is DeliveryLifecycleStatus)
+                    if (enumVal is DigestTimedConfigDtoWeekDays)
                     {
-                        return (DeliveryLifecycleStatus)enumVal;
+                        return (DigestTimedConfigDtoWeekDays)enumVal;
                     }
                 }
             }
 
-            throw new Exception($"Unknown value {value} for enum DeliveryLifecycleStatus");
+            throw new Exception($"Unknown value {value} for enum DigestTimedConfigDtoWeekDays");
         }
     }
 }

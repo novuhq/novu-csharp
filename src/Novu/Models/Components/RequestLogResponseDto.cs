@@ -134,5 +134,11 @@ namespace Novu.Models.Components
         /// </summary>
         [JsonProperty("source")]
         public Models.Components.Source Source { get; set; } = default!;
+
+        /// <summary>
+        /// Present when values were hidden or filtered. A filtered path starts at the field holding the value: `requestBody.payload.otp` and `responseBody.errors.otp.messages.0` inside the JSON bodies, `url.params.inviteToken` for a route parameter and `url.query.token` for a query parameter of `url`, by its decoded name. A body cut at 50 KB is no longer JSON, so its values are not listed.
+        /// </summary>
+        [JsonProperty("redaction")]
+        public RedactionNoteDto? Redaction { get; set; }
     }
 }

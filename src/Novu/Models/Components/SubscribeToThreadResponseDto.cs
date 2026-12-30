@@ -9,12 +9,15 @@
 #nullable enable
 namespace Novu.Models.Components
 {
+    using Newtonsoft.Json;
     using Novu.Utils;
 
-    /// <summary>
-    /// Previous cursor for pagination.
-    /// </summary>
-    public class Previous
+    public class SubscribeToThreadResponseDto
     {
+        /// <summary>
+        /// The agent follows the thread, and the message is on its way to `onMessage`.
+        /// </summary>
+        [JsonProperty("subscribed")]
+        public bool Subscribed { get; set; } = default!;
     }
 }

@@ -138,6 +138,12 @@ namespace Novu.Models.Errors
         /// </summary>
         [JsonProperty("updatedAt")]
         public string UpdatedAt { get; set; } = default!;
+
+        /// <summary>
+        /// Present when values were hidden or filtered.
+        /// </summary>
+        [JsonProperty("redaction")]
+        public RedactionNoteDto? Redaction { get; set; }
     }
 
     public class SubscriberResponseDto : BaseException
@@ -204,6 +210,9 @@ namespace Novu.Models.Errors
         [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible. Use SubscriberResponseDto.Payload.UpdatedAt instead.")]
         public string UpdatedAt { get; set; } = default!;
 
+        [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible. Use SubscriberResponseDto.Payload.Redaction instead.")]
+        public RedactionNoteDto? Redaction { get; set; }
+
         public SubscriberResponseDto(
             SubscriberResponseDtoPayload payload,
             HttpRequestMessage request,
@@ -233,6 +242,7 @@ namespace Novu.Models.Errors
            Deleted = payload.Deleted;
            CreatedAt = payload.CreatedAt;
            UpdatedAt = payload.UpdatedAt;
+           Redaction = payload.Redaction;
            #pragma warning restore CS0618
         }
     }

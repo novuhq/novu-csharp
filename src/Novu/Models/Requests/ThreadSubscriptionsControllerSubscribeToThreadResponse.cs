@@ -14,12 +14,15 @@ namespace Novu.Models.Requests
     using Novu.Utils;
     using System.Collections.Generic;
 
-    public class ActivityControllerGetWorkflowRunsResponse
+    public class ThreadSubscriptionsControllerSubscribeToThreadResponse
     {
         [JsonProperty("-")]
         public HTTPMetadata HttpMeta { get; set; } = default!;
 
-        public GetWorkflowRunsResponseDto? GetWorkflowRunsResponseDto { get; set; }
+        /// <summary>
+        /// OK.
+        /// </summary>
+        public SubscribeToThreadResponseDto? SubscribeToThreadResponseDto { get; set; }
 
         public Dictionary<string, List<string>> Headers { get; set; } = new Dictionary<string, List<string>>();
     }

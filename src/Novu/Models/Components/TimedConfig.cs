@@ -20,7 +20,7 @@ namespace Novu.Models.Components
         public string? AtTime { get; set; }
 
         [JsonProperty("weekDays")]
-        public List<TimedConfigWeekDays>? WeekDays { get; set; }
+        public List<WeekDays>? WeekDays { get; set; }
 
         [JsonProperty("monthDays")]
         public List<string>? MonthDays { get; set; }

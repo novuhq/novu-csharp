@@ -222,5 +222,11 @@ namespace Novu.Models.Components
         /// </summary>
         [JsonProperty("contextKeys")]
         public List<string>? ContextKeys { get; set; }
+
+        /// <summary>
+        /// Present when values were hidden or filtered.
+        /// </summary>
+        [JsonProperty("redaction")]
+        public RedactionNoteDto? Redaction { get; set; }
     }
 }

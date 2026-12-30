@@ -1,11 +1,11 @@
-# TimedConfigWeekDays
+# DigestTimedConfigDtoWeekDays
 
 ## Example Usage
 
 ```csharp
 using Novu.Models.Components;
 
-var value = TimedConfigWeekDays.Monday;
+var value = DigestTimedConfigDtoWeekDays.Monday;
 ```
 
 

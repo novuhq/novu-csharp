@@ -83,6 +83,12 @@ namespace Novu.Models.Components
         public string? Name { get; set; }
 
         /// <summary>
+        /// The step identifier within its workflow, e.g. email-step.
+        /// </summary>
+        [JsonProperty("stepId")]
+        public string? StepId { get; set; }
+
+        /// <summary>
         /// The unique identifier for the parent step.
         /// </summary>
         [JsonProperty("_parentId")]

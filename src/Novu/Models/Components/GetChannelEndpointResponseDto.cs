@@ -65,7 +65,7 @@ namespace Novu.Models.Components
         public GetChannelEndpointResponseDtoType Type { get; set; } = default!;
 
         /// <summary>
-        /// Endpoint data specific to the channel type.
+        /// Endpoint data specific to the channel type. Secret fields (a PagerDuty routing key, an Opsgenie API key, a Grafana OnCall url and auth token, a tool webhook url and header values) are returned in full to a secret key. Dashboard members who can manage integrations get them masked to their first and last characters; other members, OAuth apps and keyless environments get a run of "•" alone. Send a masked value back on update to keep the stored secret; with a new url, send header values and the auth token again in full.
         /// </summary>
         [JsonProperty("endpoint", NullValueHandling = NullValueHandling.Include)]
         public Endpoint Endpoint { get; set; } = default!;
@@ -81,5 +81,11 @@ namespace Novu.Models.Components
         /// </summary>
         [JsonProperty("updatedAt")]
         public string UpdatedAt { get; set; } = default!;
+
+        /// <summary>
+        /// Present when values were hidden or filtered.
+        /// </summary>
+        [JsonProperty("redaction")]
+        public RedactionNoteDto? Redaction { get; set; }
     }
 }

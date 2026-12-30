@@ -9,6 +9,7 @@
 * [Update](#update) - Update an agent integration
 * [Delete](#delete) - Delete an agent integration
 * [CallPlatformApi](#callplatformapi) - Call the platform's API through an agent integration
+* [SubscribeToThread](#subscribetothread) - Make the agent follow a thread
 
 ## Create
 
@@ -231,6 +232,54 @@ var res = await sdk.Agents.Integrations.CallPlatformApiAsync(
 ### Response
 
 **[PlatformApiControllerCallPlatformApiResponse](../../Models/Requests/PlatformApiControllerCallPlatformApiResponse.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Novu.Models.Errors.ErrorDto            | 414                                    | application/json                       |
+| Novu.Models.Errors.ErrorDto            | 400, 401, 403, 404, 405, 409, 413, 415 | application/json                       |
+| Novu.Models.Errors.ValidationErrorDto  | 422                                    | application/json                       |
+| Novu.Models.Errors.ErrorDto            | 500                                    | application/json                       |
+| Novu.Models.Errors.APIException        | 4XX, 5XX                               | \*/\*                                  |
+
+## SubscribeToThread
+
+Starts a conversation from a channel message that did not mention the agent. The message goes to `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing to the same message again does nothing. Slack only, for agents connected through your own app, behind platform events.
+
+### Example Usage
+
+<!-- UsageSnippet language="csharp" operationID="ThreadSubscriptionsController_subscribeToThread" method="post" path="/v1/agents/{identifier}/integrations/{integrationIdentifier}/thread-subscriptions" -->
+```csharp
+using Novu;
+using Novu.Models.Components;
+
+var sdk = new NovuSDK(secretKey: "YOUR_SECRET_KEY_HERE");
+
+var res = await sdk.Agents.Integrations.SubscribeToThreadAsync(
+    identifier: "<value>",
+    integrationIdentifier: "<value>",
+    subscribeToThreadRequestDto: new SubscribeToThreadRequestDto() {
+        ChannelId = "C0123456789",
+        MessageId = "1735290000.000100",
+    }
+);
+
+// handle response
+```
+
+### Parameters
+
+| Parameter                                                                             | Type                                                                                  | Required                                                                              | Description                                                                           |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `Identifier`                                                                          | *string*                                                                              | :heavy_check_mark:                                                                    | Agent identifier.                                                                     |
+| `IntegrationIdentifier`                                                               | *string*                                                                              | :heavy_check_mark:                                                                    | Integration identifier.                                                               |
+| `SubscribeToThreadRequestDto`                                                         | [SubscribeToThreadRequestDto](../../Models/Components/SubscribeToThreadRequestDto.md) | :heavy_check_mark:                                                                    | N/A                                                                                   |
+| `IdempotencyKey`                                                                      | *string*                                                                              | :heavy_minus_sign:                                                                    | A header for idempotency purposes                                                     |
+
+### Response
+
+**[ThreadSubscriptionsControllerSubscribeToThreadResponse](../../Models/Requests/ThreadSubscriptionsControllerSubscribeToThreadResponse.md)**
 
 ### Errors
 

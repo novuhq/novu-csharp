@@ -9,12 +9,21 @@
 #nullable enable
 namespace Novu.Models.Components
 {
+    using Newtonsoft.Json;
     using Novu.Utils;
 
-    /// <summary>
-    /// Next cursor for pagination.
-    /// </summary>
-    public class Next
+    public class RedactionFilteredFieldDto
     {
+        /// <summary>
+        /// Path of the value Filter replaced, from the root of the item.
+        /// </summary>
+        [JsonProperty("path")]
+        public string Path { get; set; } = default!;
+
+        /// <summary>
+        /// The sensitive field entry the key matched.
+        /// </summary>
+        [JsonProperty("word")]
+        public string Word { get; set; } = default!;
     }
 }
