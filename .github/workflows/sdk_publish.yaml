@@ -28,6 +28,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      # The publish action installs the SDK that global.json names. setup-dotnet takes
+      # that version literally unless rollForward is latestFeature, and the generated
+      # file asks for 8.0.0 with latestMinor. No SDK has version 8.0.0, so the install
+      # fails. This changes the checked-out copy only; the file in the repository stays
+      # as Speakeasy generates it.
+      - name: Make the SDK version in global.json installable
+        working-directory: ${{ needs.publish.outputs.csharp_directory }}
+        run: |
+          jq '.sdk.rollForward = "latestFeature"' global.json > global.json.tmp
+          mv global.json.tmp global.json
+          cat global.json
       - uses: speakeasy-api/sdk-generation-action/publish-nuget@df23d258ff635034e785e20576302ebf581b4c95 # v15.62.1
         with:
           csharp-directory: ${{ needs.publish.outputs.csharp_directory }}
