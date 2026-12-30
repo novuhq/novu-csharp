@@ -15,7 +15,8 @@ targets:
         source: Novu API
         publish:
             nuget:
-                apiKey: $nuget_api_key
+                username: $nuget_username
+                useTrustedPublishing: true
         codeSamples:
             registry:
                 location: registry.speakeasyapi.dev/novu/novu/novu-api-csharp-code-samples

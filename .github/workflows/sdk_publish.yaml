@@ -19,5 +19,18 @@ jobs:
       target: novu
     secrets:
       github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      nuget_api_key: ${{ secrets.NUGET_API_KEY }}
+      nuget_username: ${{ secrets.NUGET_USERNAME }}
       speakeasy_api_key: ${{ secrets.SPEAKEASY_API_KEY }}
+  publish-nuget:
+    needs:
+      - publish
+    if: ${{ needs.publish.outputs.csharp_regenerated == 'true' && needs.publish.outputs.publish_csharp == 'true' && needs.publish.outputs.use_nuget_trusted_publishing == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: speakeasy-api/sdk-generation-action/publish-nuget@v15
+        with:
+          csharp-directory: ${{ needs.publish.outputs.csharp_directory }}
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          nuget-username: ${{ secrets.NUGET_USERNAME }}
+          speakeasy_api_key: ${{ secrets.SPEAKEASY_API_KEY }}
